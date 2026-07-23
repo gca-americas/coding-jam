@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flashIM — receiver</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body>
+    <h1>Receiver</h1>
+    <div class="panel">
+      <div class="controls">
+        <label for="dit-ms" style="font-size: 13px; color: var(--muted); align-self: center">
+          Unit (ms)
+        </label>
+        <input id="dit-ms" type="number" value="150" min="30" max="1000" style="max-width: 90px" />
+        <button id="start-camera">Start camera</button>
+        <button id="clear-text">Clear</button>
+      </div>
+      <p class="status" id="status">Camera not started.</p>
+    </div>
+    <div class="panel">
+      <div class="roi-marker">
+        <video id="preview" autoplay playsinline muted></video>
+      </div>
+      <canvas id="capture" style="display: none"></canvas>
+      <canvas id="sparkline" class="sparkline" width="640" height="80"></canvas>
+    </div>
+    <div class="panel">
+      <div id="decoded-text"></div>
+    </div>
+    <script type="module" src="./receiver.ts"></script>
+  </body>
+</html>

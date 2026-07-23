@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flashIM — sender</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body>
+    <h1>Sender</h1>
+    <div class="panel">
+      <div class="controls">
+        <input id="message" type="text" placeholder="Message to send" value="SOS" maxlength="200" />
+        <button id="send">Send</button>
+      </div>
+      <div class="controls" style="margin-top: 12px">
+        <label for="dit-ms" style="font-size: 13px; color: var(--muted); align-self: center">
+          Unit (ms)
+        </label>
+        <input id="dit-ms" type="number" value="150" min="30" max="1000" style="max-width: 90px" />
+      </div>
+      <p class="status" id="status">Ready.</p>
+    </div>
+    <div class="panel">
+      <div id="flash-region"></div>
+    </div>
+    <script type="module" src="./sender.ts"></script>
+  </body>
+</html>
