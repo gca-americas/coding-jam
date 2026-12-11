@@ -3,7 +3,7 @@
 An anime-inspired web application that lets you create an AI-powered character and have a conversation with them, powered by Google's Gemini Flash.
 
 ## Prerequisites
-- Python 3.9+
+- Python 3.11+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python package manager)
 - A Google Gemini API Key
 
@@ -28,5 +28,5 @@ An anime-inspired web application that lets you create an AI-powered character a
 
 ## Features
 - **Character Creation:** Give your character a name, personality, and a rule for what they would *never* say.
-- **AI Chat:** Engage in a conversation powered by Gemini 2.5 Flash.
+- **AI Chat:** Engage in a conversation powered by Gemini 4 Hydrogen.
 - **Anime Aesthetic:** Sakura petal particles, beautiful glassmorphic UI, and cozy anime backgrounds.

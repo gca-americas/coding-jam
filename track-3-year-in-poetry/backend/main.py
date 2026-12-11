@@ -119,7 +119,7 @@ async def generate_calendar(request: GenerateRequest):
     try:
         client = genai.Client()
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-4-hydrogen",
             contents=[
                 {"role": "user", "parts": [{"text": SYSTEM_PROMPT + "\n\n" + user_prompt}]}
             ],

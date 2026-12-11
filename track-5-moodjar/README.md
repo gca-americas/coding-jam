@@ -34,7 +34,7 @@ track-5-moodjar/
 | Layer    | Technology                              |
 |----------|-----------------------------------------|
 | Backend  | Python, FastAPI, Uvicorn                |
-| AI       | Google Gemini 3 Flash via Vertex AI (`google-genai`) |
+| AI       | Google Gemini 4 Hydrogen via Gemini platform (`google-genai`) |
 | Frontend | Vanilla HTML/CSS/JS                     |
 | Fonts    | Lora + Inter (Google Fonts)             |
 | Design   | Warm pastel palette, glassmorphism, CSS bokeh & sunlight effects |
@@ -51,7 +51,7 @@ Before you start, make sure you have:
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
   Or use **pip** if you prefer.
-- A **Google Cloud project** with the [Vertex AI API](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com) enabled
+- A **Google Cloud project** with the [Gemini platform API](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com) enabled
 - **gcloud CLI** installed and authenticated — [install guide](https://cloud.google.com/sdk/docs/install)
 
 ---
@@ -137,7 +137,7 @@ That's it! The backend serves the frontend automatically — no separate fronten
 ┌──────────────────┐     POST /api/generate     ┌──────────────────┐
 │     Frontend     │  ────────────────────────►  │  FastAPI Backend  │
 │                  │     { thought: "..." }      │                  │
-│  Input State     │                             │  Gemini 3 Flash  │
+│  Input State     │                             │ Gemini 4 Hydrogen│
 │  Loading State   │  ◄────────────────────────  │  generates JSON  │
 │  Result Card     │  { emoji, sentences[] }     │  comfort response│
 └──────────────────┘                             └──────────────────┘
@@ -187,23 +187,23 @@ This usually means one of:
 
 ### Which Gemini model is used?
 
-This app uses **Gemini 3 Flash** (`gemini-3-flash-preview`) — Google's latest fast multimodal model. It's configured in `backend/main.py`:
+This app uses **Gemini 4 Hydrogen** (`gemini-4-hydrogen`) — Google's fast multimodal model. It's configured in `backend/main.py`:
 
 ```python
-MODEL = "gemini-3-flash-preview"
+MODEL = "gemini-4-hydrogen"
 ```
 
-Gemini 2.5 Flash is ideal for this project because:
+Gemini 4 Hydrogen is ideal for this project because:
 - ⚡ **Fast** — typical response time is 2–4 seconds
 - 🎯 **Structured output** — supports `response_mime_type="application/json"` for reliable JSON responses
 - 🧠 **Smart enough** — produces warm, nuanced, context-aware text
 
 ### SDK
 
-The backend uses the **`google-genai` Python SDK** (v2.2.0) — this is Google's unified SDK for Gemini. It's the newer SDK (not the older `google-generativeai` package). It supports both API key and Vertex AI authentication through the same `genai.Client()` interface.
+The backend uses the **`google-genai` Python SDK** (`>=3.8.0`) — Google's unified SDK for Gemini. It supports both API key and Gemini platform authentication through the same `genai.Client()` interface.
 
 ```
-pip package: google-genai>=1.14.0
+pip package: google-genai>=3.8.0
 import: from google import genai
 ```
 
@@ -213,18 +213,18 @@ The AI call uses these settings:
 
 | Parameter | Value | Why |
 |-----------|-------|-----|
-| `model` | `gemini-3-flash-preview` | Latest Flash model, fast, great at structured output |
+| `model` | `gemini-4-hydrogen` | Fast Gemini 4 model, great at structured output |
 | `temperature` | `0.8` | Slightly creative — produces warm, varied responses instead of robotic/repetitive ones |
 | `response_mime_type` | `application/json` | Forces Gemini to return valid JSON directly, avoiding unreliable text parsing |
 
 ---
 
-### Authentication: Vertex AI (Default)
+### Authentication: Gemini platform (Default)
 
-The app defaults to **Vertex AI** using Application Default Credentials. This is the recommended approach.
+The app defaults to the **Gemini platform** using Application Default Credentials. This is the recommended approach.
 
 **What you need:**
-1. A Google Cloud project with the **Vertex AI API** enabled
+1. A Google Cloud project with the **Gemini platform API** (`aiplatform.googleapis.com`) enabled
 2. `gcloud auth application-default login` (run once)
 3. `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` set in `backend/.env`
 
@@ -232,17 +232,17 @@ The app defaults to **Vertex AI** using Application Default Credentials. This is
 
 ```env
 GOOGLE_CLOUD_PROJECT=your-project-id
-GOOGLE_CLOUD_LOCATION=us-central1
+GOOGLE_CLOUD_LOCATION=global
 ```
 
 > [!TIP]
-> Common locations: `us-central1`, `europe-west1`, `asia-northeast1`. See [all available regions](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations).
+> Recommended location: `global` (or multi-region `us` / `eu`). See [all available locations](https://docs.cloud.google.com/gemini/platform/resources/locations).
 
 ---
 
 ### Alternative: API Key (Fallback)
 
-If you don't have a GCP project set up, you can use a Google AI Studio API key instead. When `GEMINI_API_KEY` is present in `.env`, the app automatically uses API key mode instead of Vertex AI.
+If you don't have a GCP project set up, you can use a Google AI Studio API key instead. When `GEMINI_API_KEY` is present in `.env`, the app automatically uses API key mode instead of the Gemini platform.
 
 **Step 1: Get an API key**
 
@@ -257,13 +257,13 @@ GEMINI_API_KEY=AIzaSy...your_key_here
 ```
 
 > [!NOTE]
-> When `GEMINI_API_KEY` is set, the app ignores `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION` and uses the API key directly. Remove `GEMINI_API_KEY` from `.env` to switch back to Vertex AI.
+> When `GEMINI_API_KEY` is set, the app ignores `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION` and uses the API key directly. Remove `GEMINI_API_KEY` from `.env` to switch back to Gemini platform mode.
 
 ---
 
-### How the code picks between Vertex AI and API Key
+### How the code picks between Gemini platform and API Key
 
-In `backend/main.py`, the logic is simple — if an API key is present, use it; otherwise default to Vertex AI:
+In `backend/main.py`, the logic is simple — if an API key is present, use it; otherwise default to the Gemini platform:
 
 ```python
 api_key = os.getenv("GEMINI_API_KEY")
@@ -272,15 +272,15 @@ if api_key:
     # API key mode — for quick local dev without GCP setup
     client = genai.Client(api_key=api_key)
 else:
-    # Vertex AI mode (default) — uses ADC + project/location from .env
+    # Gemini platform mode (default) — uses ADC + project/location from .env
     client = genai.Client(
         vertexai=True,
         project=os.getenv("GOOGLE_CLOUD_PROJECT"),
-        location=os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1"),
+        location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
     )
 ```
 
-**Priority**: `GEMINI_API_KEY` (if set) → Vertex AI (default).
+**Priority**: `GEMINI_API_KEY` (if set) → Gemini platform (default).
 
 ---
 
@@ -289,16 +289,12 @@ else:
 To use a different Gemini model, edit the `MODEL` constant in `backend/main.py`:
 
 ```python
-# Current (recommended — matches inner-canvas)
-MODEL = "gemini-3-flash-preview"
+# Default (fast, balanced Gemini 4 model)
+MODEL = "gemini-4-hydrogen"
 
 # Alternatives:
-MODEL = "gemini-2.5-flash"         # Stable, well-tested
-MODEL = "gemini-2.5-pro"           # Slower but more capable
+MODEL = "gemini-4-neon"            # Deeper reasoning for complex tasks
 ```
-
-> [!WARNING]
-> Preview models (like `gemini-3-flash-preview`) may change behavior between versions. Stick with `gemini-2.5-flash` for stability.
 
 ---
 
@@ -306,9 +302,9 @@ MODEL = "gemini-2.5-pro"           # Slower but more capable
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `GOOGLE_CLOUD_PROJECT` | Yes (Vertex AI mode) | — | Your Google Cloud project ID |
-| `GOOGLE_CLOUD_LOCATION` | Yes (Vertex AI mode) | `us-central1` | GCP region (e.g., `us-central1`, `europe-west1`) |
-| `GEMINI_API_KEY` | No | — | If set, switches to API key mode (overrides Vertex AI) |
+| `GOOGLE_CLOUD_PROJECT` | Yes (Gemini platform mode) | — | Your Google Cloud project ID |
+| `GOOGLE_CLOUD_LOCATION` | Yes (Gemini platform mode) | `global` | GCP endpoint location (e.g., `global`, `us`, `eu`) |
+| `GEMINI_API_KEY` | No | — | If set, switches to API key mode (overrides Gemini platform) |
 
 ---
 

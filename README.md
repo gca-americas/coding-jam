@@ -23,7 +23,7 @@ Most tracks share the same shape:
 
 - **Backend**: Python (FastAPI), dependencies managed with [`uv`](https://docs.astral.sh/uv/)
 - **Frontend**: Vanilla HTML / CSS / JS (a couple of tracks serve the frontend directly from the FastAPI backend)
-- **AI**: Google Gemini API (a few tracks also use Vertex AI / Imagen)
+- **AI**: Google Gemini API (a few tracks also use the Gemini platform on Google Cloud for image generation)
 
 ## Getting started
 
@@ -43,10 +43,10 @@ uv run uvicorn main:app --reload           # entrypoint varies; check the track 
 
 ### Prerequisites
 
-- Python 3.10+ (some tracks require 3.11+)
+- Python 3.11+
 - `uv` — install with `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - A Google Gemini API key — [aistudio.google.com](https://aistudio.google.com/)
-- For tracks that use Vertex AI / Imagen: a Google Cloud project with the relevant APIs enabled
+- For tracks that use Google Cloud (`track-1-glow-up`, `track-2-avatar-studio`, `track-4-fridge-chef`): a Google Cloud project with the Gemini platform API (`aiplatform.googleapis.com`) enabled
 
 ## Repo layout
 

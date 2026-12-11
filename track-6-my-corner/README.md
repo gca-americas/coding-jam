@@ -35,7 +35,7 @@ my-corner/
 | Layer    | Technology                          |
 |----------|-------------------------------------|
 | Backend  | Python, FastAPI, Uvicorn            |
-| AI       | Google Gemini 2.5 Flash (`google-genai`) |
+| AI       | Google Gemini 4 Hydrogen (`google-genai`) |
 | Frontend | Vanilla HTML/CSS/JS                 |
 | Fonts    | Playfair Display + Inter (Google Fonts) |
 | Design   | Warm editorial style, CSS custom properties, seasonal themes |
@@ -46,7 +46,7 @@ my-corner/
 
 ### Prerequisites
 
-- **Python 3.10+**
+- **Python 3.11+**
 - **uv** (recommended) or **pip**
 - A **Google Gemini API key** — get one at [aistudio.google.com](https://aistudio.google.com/)
 
@@ -105,7 +105,7 @@ Then open **http://localhost:8080**. Note that in this mode, API calls to `/api/
 ┌──────────────┐     POST /api/generate     ┌──────────────────┐
 │   Frontend   │  ───────────────────────►   │   FastAPI Backend │
 │  (3 screens) │     { blurb: "..." }        │                  │
-│              │                             │  Gemini 2.5 Flash│
+│              │                             │ Gemini 4 Hydrogen│
 │  Setup       │   ◄───────────────────────  │  generates JSON  │
 │  Loading     │     { profile: {...} }      │  profile data    │
 │  Page        │                             └──────────────────┘
