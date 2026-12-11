@@ -67,11 +67,11 @@ async def generate_recipe(ingredients: list[str], mode: str | None) -> dict:
 
     response = await asyncio.to_thread(
         client.models.generate_content,
-        model="gemini-2.5-flash",
+        model="gemini-4-hydrogen",
         contents=[prompt],
         config=types.GenerateContentConfig(
             temperature=1.0,
-            max_output_tokens=4096,
+            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             response_mime_type="application/json",
         ),
     )
@@ -102,10 +102,9 @@ async def generate_food_image(photo_description: str) -> bytes | None:
     try:
         response = await asyncio.to_thread(
             client.models.generate_content,
-            model="gemini-3.1-flash-image-preview",
+            model="gemini-nano-banana-3",
             contents=[prompt],
             config=types.GenerateContentConfig(
-                temperature=1,
                 max_output_tokens=8192,
                 response_modalities=["IMAGE"],
                 safety_settings=[

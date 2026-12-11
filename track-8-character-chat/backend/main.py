@@ -1,4 +1,4 @@
-"""Character Chat API — FastAPI backend with Gemini 2.5 Flash integration."""
+"""Character Chat API — FastAPI backend with Gemini 4 Hydrogen integration."""
 
 import os
 from pathlib import Path
@@ -24,7 +24,7 @@ if not api_key or api_key in ("your-api-key-here", "your_api_key_here"):
     )
 
 client = genai.Client(api_key=api_key)
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-4-hydrogen"
 
 # --- FastAPI app ---
 app = FastAPI(title="Character Chat", version="1.0.0")
@@ -49,10 +49,10 @@ async def generate_opener(req: OpenerRequest):
             contents=build_opener_prompt(req.character),
             config=types.GenerateContentConfig(
                 temperature=0.9,
-                max_output_tokens=150,
+                thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             ),
         )
-        reply = response.text.strip()
+        reply = (response.text or "").strip()
         if not reply:
             raise ValueError("Empty response from Gemini")
         return ChatResponse(reply=reply)
@@ -88,10 +88,10 @@ async def chat(req: ChatRequest):
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 temperature=0.85,
-                max_output_tokens=300,
+                thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             ),
         )
-        reply = response.text.strip()
+        reply = (response.text or "").strip()
         if not reply:
             raise ValueError("Empty response from Gemini")
         return ChatResponse(reply=reply)

@@ -9,7 +9,7 @@ Make sure you have `uv` installed for Python dependency management.
 
 ### 1. Environment Configuration
 
-The application uses Google GenAI (Vertex AI). You need a `.env` file in the `backend` directory.
+The application uses the Google Gen AI SDK (Gemini platform). You need a `.env` file in the `backend` directory.
 
 Create or update `backend/.env` with your Google Cloud credentials:
 ```env
@@ -37,5 +37,5 @@ The frontend is served directly by the FastAPI backend, so you only need to run 
 
 ## Project Structure
 
-- `backend/`: FastAPI backend handling the Vertex AI image generation and serving the frontend.
+- `backend/`: FastAPI backend handling Gemini image generation and serving the frontend.
 - `frontend/`: Vanilla HTML/CSS/JS frontend (served by the backend).

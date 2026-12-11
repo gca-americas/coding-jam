@@ -29,7 +29,7 @@ app.add_middleware(
 # --- Gemini client setup ---
 # Creates a fresh client per request to avoid pyOpenSSL SSL context reuse errors.
 
-MODEL = "gemini-3-flash-preview"
+MODEL = "gemini-4-hydrogen"
 
 def _create_client():
     """Create a fresh Gemini client for each request."""
@@ -39,7 +39,7 @@ def _create_client():
     return genai.Client(
         vertexai=True,
         project=os.getenv("GOOGLE_CLOUD_PROJECT"),
-        location=os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1"),
+        location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
     )
 
 
@@ -74,7 +74,8 @@ async def generate(request: ThoughtRequest):
 Respond with gentle warmth. Return valid JSON only."""
 
     try:
-        response = _create_client().models.generate_content(
+        client = _create_client()
+        response = client.models.generate_content(
             model=MODEL,
             contents=[
                 {

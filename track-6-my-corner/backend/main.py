@@ -95,7 +95,7 @@ Generate a warm, authentic personal website profile from this. Return valid JSON
     try:
         client = genai.Client()
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-4-hydrogen",
             contents=[
                 {"role": "user", "parts": [{"text": SYSTEM_PROMPT + "\n\n" + user_prompt}]}
             ],

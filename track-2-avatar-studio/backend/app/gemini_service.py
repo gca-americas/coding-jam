@@ -50,7 +50,7 @@ async def transform_avatar(photo_bytes: bytes, prompt: str) -> bytes:
 
     response = await asyncio.to_thread(
         client.models.generate_content,
-        model="gemini-3.1-flash-image-preview",
+        model="gemini-nano-banana-3",
         contents=[
             types.Content(
                 role="user",
@@ -61,8 +61,6 @@ async def transform_avatar(photo_bytes: bytes, prompt: str) -> bytes:
             )
         ],
         config=types.GenerateContentConfig(
-            temperature=1,
-            top_p=0.95,
             max_output_tokens=8192,
             response_modalities=["IMAGE"],
             safety_settings=[
@@ -112,11 +110,10 @@ async def generate_lore(style_name: str, subject_type: str) -> dict:
 
     response = await asyncio.to_thread(
         client.models.generate_content,
-        model="gemini-3.1-flash-image-preview",
+        model="gemini-4-hydrogen",
         contents=[prompt],
         config=types.GenerateContentConfig(
-            temperature=1.2,
-            max_output_tokens=512,
+            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             response_mime_type="application/json",
         ),
     )

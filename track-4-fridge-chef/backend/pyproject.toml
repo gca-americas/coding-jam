@@ -7,7 +7,7 @@ dependencies = [
     "fastapi>=0.111.0",
     "uvicorn[standard]>=0.29.0",
     "pydantic-settings>=2.2.0",
-    "google-genai>=1.0.0",
+    "google-genai>=3.8.0",
     "python-dotenv>=1.0.0",
 ]
 

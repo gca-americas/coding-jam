@@ -4,9 +4,9 @@ Inner Canvas is an AI-powered mood journaling application that transforms your t
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - `uv` package manager installed
-- A Gemini API Key with Image Generation capabilities (`gemini-2.5-flash` and `gemini-2.0-flash-preview-image-generation` are used)
+- A Gemini API Key with Image Generation capabilities (`gemini-4-hydrogen` and `gemini-nano-banana-3` are used)
 
 ## Setup & Running the App
 
@@ -22,7 +22,7 @@ The backend handles API requests, AI text/image generation, and prompt orchestra
    ```env
    GEMINI_API_KEY="your_api_key_here"
    ```
-   *(Note: You can optionally set `GOOGLE_GENAI_USE_VERTEXAI="true"` and configure Google Cloud project settings if you are using Vertex AI).*
+   *(Note: You can optionally set `GOOGLE_GENAI_USE_VERTEXAI="true"` and configure Google Cloud project settings if you are using the Gemini platform).*
 3. Start the FastAPI backend using `uv`. This will automatically install the necessary dependencies (`FastAPI`, `google-genai`, etc.) and start the server on port **8000**, which the frontend expects:
    ```bash
    uv run uvicorn main:app --reload

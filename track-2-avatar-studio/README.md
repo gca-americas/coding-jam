@@ -19,9 +19,9 @@ The application consists of a FastAPI backend that also serves the vanilla HTML/
    ```
 
 2. **Verify Configuration**
-   Ensure the `.env` file exists in the `backend` directory. It should contain the required Google Cloud and Vertex AI settings (which are already set up in your workspace):
+   Ensure the `.env` file exists in the `backend` directory. It should contain your Google Cloud project settings:
    ```env
-   GOOGLE_CLOUD_PROJECT=neon-emitter-458622-e3
+   GOOGLE_CLOUD_PROJECT=your-gcp-project-id
    GOOGLE_CLOUD_LOCATION=global
    GOOGLE_GENAI_USE_VERTEXAI=true
    ```

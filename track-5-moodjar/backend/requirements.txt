@@ -1,5 +1,5 @@
 fastapi
 uvicorn[standard]
-google-genai
+google-genai>=3.8.0
 python-dotenv
 pyopenssl

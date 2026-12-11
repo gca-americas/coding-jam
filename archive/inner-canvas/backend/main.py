@@ -46,8 +46,8 @@ if use_vertex:
 else:
     client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-TEXT_MODEL = "gemini-3-flash-preview"
-IMAGE_MODEL = "gemini-3.1-flash-image-preview"
+TEXT_MODEL = "gemini-4-hydrogen"
+IMAGE_MODEL = "gemini-nano-banana-3"
 
 
 class JournalEntry(BaseModel):
@@ -119,7 +119,6 @@ def generate_art(mood_data: dict) -> tuple[str, str]:
         contents=art_prompt,
         config=types.GenerateContentConfig(
             response_modalities=["IMAGE", "TEXT"],
-            temperature=1.0,
         ),
     )
 
